@@ -7,7 +7,7 @@ import (
 
 func main() {
 	if len(os.Args) != 10 {
-		fmt.Println("Error: expected 9 arguments, one for each row")
+		fmt.Println("Error")
 		return
 	}
 
@@ -16,7 +16,7 @@ func main() {
 	for r := 0; r < 9; r++ {
 		line := os.Args[r+1]
 		if len(line) != 9 {
-			fmt.Println("Error: each row must have exactly 9 characters")
+			fmt.Println("Error")
 			return
 		}
 
@@ -27,7 +27,7 @@ func main() {
 			} else if ch >= '1' && ch <= '9' {
 				board[r][c] = int(ch - '0')
 			} else {
-				fmt.Println("Error: invalid character in board")
+				fmt.Println("Error")
 				return
 			}
 		}
@@ -36,7 +36,7 @@ func main() {
 	if solve(&board) {
 		printBoard(board)
 	} else {
-		fmt.Println("Error: no solution found")
+		fmt.Println("Error")
 	}
 }
 
